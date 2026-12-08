@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Table — Virtual Study Room</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1 class="brand-title">The Table</h1>
+        <p class="tagline">A shared desk with live presence and notes.</p>
+      </div>
+      <a href="/" class="nav-link">← Back to Timer</a>
+    </header>
+
+    <main class="room-wrapper">
+      <div id="configWarning" class="config-warning" hidden>
+        ⚠️ <strong>Firebase Configuration Required</strong><br />
+        To enable real-time presence and chat for your friends, open <code>room.js</code> and paste your Firebase project credentials into <code>FIREBASE_CONFIG</code>.
+      </div>
+
+      <!-- Screen 1: Join / Create -->
+      <section id="joinScreen" class="join-card">
+        <h2 class="join-title">Pull Up a Chair</h2>
+        <p class="join-desc">Study quietly alongside friends in real-time.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="nameInput">Your Name</label>
+          <input type="text" id="nameInput" class="form-input" placeholder="e.g. Alex, Maria..." maxlength="24" required />
+        </div>
+
+        <button type="button" id="createBtn" class="btn-primary" style="width: 100%">Start a New Table</button>
+
+        <div class="divider-text">
+          <span>or join with a code</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="codeInput">Table Code</label>
+          <input type="text" id="codeInput" class="form-input" placeholder="e.g. MSZV4X" maxlength="8" style="text-transform: uppercase; font-family: monospace; letter-spacing: 0.1em; text-align: center" />
+        </div>
+
+        <button type="button" id="joinBtn" class="btn-secondary" style="width: 100%">Join Table</button>
+      </section>
+
+      <!-- Screen 2: Active Room Screen -->
+      <section id="roomScreen" hidden>
+        <div class="room-header">
+          <div>
+            <span>Studying at Table:</span>
+            <span id="roomCodeLabel" class="room-code-badge">------</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem">
+            <button type="button" id="copyLinkBtn" class="btn-secondary">Copy Invite Link</button>
+            <button type="button" id="leaveBtn" class="btn-secondary" style="color: var(--danger); border-color: rgba(224, 108, 117, 0.3)">Leave Table</button>
+          </div>
+        </div>
+
+        <div class="room-grid">
+          <!-- Member Presence List -->
+          <aside class="members-card">
+            <h3 class="members-title">At the Table</h3>
+            <ul id="memberList" class="member-list">
+              <li class="member-empty">Connecting to table...</li>
+            </ul>
+          </aside>
+
+          <!-- Chat & Notes -->
+          <div class="chat-card">
+            <div id="chatLog" class="chat-log"></div>
+            <form id="chatForm" class="chat-form">
+              <input type="text" id="chatInput" class="chat-input" placeholder="Leave a quiet note, goal, or cheer..." maxlength="240" autocomplete="off" />
+              <button type="submit" class="btn-primary" style="padding: 0.4rem 1rem; font-size: 0.85rem">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="room.js"></script>
+  </body>
+</html>

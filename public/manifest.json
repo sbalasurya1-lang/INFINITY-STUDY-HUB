@@ -1,0 +1,15 @@
+{
+  "short_name": "Infinity AI Hub",
+  "name": "Infinity study . hub ♾️",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0e0622",
+  "theme_color": "#0e0622",
+  "display": "standalone"
+}

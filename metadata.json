@@ -1,0 +1,10 @@
+{
+  "name": "Infinity study . hub ♾️",
+  "description": "Free AI Learning, Virtual Reading Room & Notes Assistant for Class 1 to 12 Students powered by Infinity study . hub ♾️",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "display-capture"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

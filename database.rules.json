@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        ".read": true,
+        "presence": {
+          "$userId": {
+            ".write": "!data.exists() || data.child('userId').val() === auth.uid || $userId === newData.child('userId').val() || !newData.exists()",
+            ".validate": "newData.hasChildren(['name', 'joinedAt'])"
+          }
+        },
+        "messages": {
+          "$messageId": {
+            ".write": "!data.exists() && newData.hasChildren(['userId', 'name', 'text', 'ts'])",
+            ".validate": "newData.child('text').isString() && newData.child('text').val().length <= 500 && newData.child('name').isString() && newData.child('name').val().length <= 50"
+          }
+        }
+      }
+    }
+  }
+}
